@@ -34,9 +34,6 @@ Maximum file size: **30MB**
 ### Installation
 
 1. **Clone or navigate to the project directory**
-   ```bash
-   cd "c:\Users\Harshil\Desktop\Project\Metadata Wipe"
-   ```
 
 2. **Install dependencies**
    ```bash
