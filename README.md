@@ -168,28 +168,4 @@ app.config['MAX_BATCH_SIZE'] = 20                     # Max files in batch
 app.config['MAX_TOTAL_BATCH_SIZE'] = 100 * 1024 * 1024 # Max batch size
 ```
 
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-## 📄 License
-
-This project is licensed under the MIT License.
-
-## 🙏 Acknowledgments
-
-- **Pillow**: Python Imaging Library
-- **piexif**: EXIF manipulation
-- **Flask**: Web framework
-- **pypdf**: PDF manipulation
-- **Inter Font**: Google Fonts
-
-## 📞 Support
-
-If you encounter any issues or have questions, please open an issue on GitHub.
-
----
-
-**Made with ❤️ for privacy-conscious users**
-
 🔒 Your privacy is our priority. Files are processed locally and never stored.
