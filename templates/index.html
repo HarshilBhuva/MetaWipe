@@ -26,7 +26,7 @@
                 </svg>
                 <h1>Metadata Wipe</h1>
             </div>
-            <p class="tagline">Remove metadata from your images safely</p>
+            <p class="tagline">Remove metadata from your files safely</p>
         </header>
 
         <!-- Upload Section -->
@@ -39,14 +39,53 @@
                 </svg>
                 <h2>Drag & Drop Image Here</h2>
                 <p>or click to browse</p>
-                <p class="file-info">Supported: JPEG, PNG, WebP (max 30MB)</p>
-                <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp" hidden>
+                <p class="file-info">Supported: JPEG, PNG, WebP, HEIC, TIFF, BMP, GIF, PDF (max 100MB batch)</p>
+                <input type="file" id="file-input" accept="image/*,.pdf,.heic,.heif" multiple hidden>
             </div>
 
             <!-- Loading State -->
             <div id="loading-state" class="loading-state hidden">
                 <div class="spinner"></div>
-                <p>Analyzing your image...</p>
+                <p id="loading-text">Analyzing your files...</p>
+            </div>
+        </section>
+
+        <!-- Batch Processing Section -->
+        <section id="batch-section" class="batch-section hidden">
+            <div class="batch-header">
+                <h2>Batch Processing</h2>
+                <button class="back-button" id="batch-back-button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7" />
+                    </svg>
+                    Back
+                </button>
+            </div>
+
+            <div class="batch-summary-card">
+                <div class="batch-stats">
+                    <div class="stat">
+                        <span class="stat-label">Total Files</span>
+                        <span class="stat-value" id="batch-total-files">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Total Size</span>
+                        <span class="stat-value" id="batch-total-size">0 MB</span>
+                    </div>
+                </div>
+                <div class="batch-actions">
+                    <button class="btn btn-primary" id="batch-clean-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="3 6 5 6 21 6" />
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                        </svg>
+                        Clean All & Download ZIP
+                    </button>
+                </div>
+            </div>
+
+            <div class="file-list" id="batch-file-list">
+                <!-- Dynamically populated file items -->
             </div>
         </section>
 
@@ -60,11 +99,13 @@
             </button>
 
             <div class="content-grid">
-                <!-- Image Preview -->
+                <!-- File Preview -->
                 <div class="preview-card">
-                    <h3>Image Preview</h3>
+                    <h3>File Preview</h3>
                     <div class="image-container">
                         <img id="preview-image" src="" alt="Preview">
+                        <embed id="preview-pdf" src="" type="application/pdf" width="100%" height="400px"
+                            style="display: none;">
                     </div>
                     <div class="file-stats">
                         <div class="stat">
@@ -115,8 +156,7 @@
 
         <!-- Footer -->
         <footer class="footer">
-            <p>🔒 Your images are processed locally and automatically deleted after 2 minutes</p>
-            <p class="privacy-note">We never store or log your images. Your privacy is our priority.</p>
+            <p>🔒 Your files are processed locally and automatically deleted after closing the app</p>
         </footer>
     </div>
 

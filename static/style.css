@@ -640,6 +640,129 @@ body::before {
     }
 }
 
+/* ===== Batch Processing ===== */
+.batch-section {
+    animation: fadeIn 0.4s ease;
+}
+
+.batch-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.batch-header h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.batch-summary-card {
+    background: var(--surface);
+    border-radius: var(--border-radius-lg);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow-md);
+}
+
+.batch-stats {
+    display: flex;
+    gap: var(--spacing-xl);
+}
+
+.batch-actions {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.file-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.file-card {
+    background: var(--surface);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-md);
+    display: flex;
+    gap: var(--spacing-md);
+    transition: all var(--transition-fast);
+    border: 1px solid transparent;
+}
+
+.file-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-color);
+}
+
+.file-card.success {
+    border-left: 4px solid var(--success);
+}
+
+.file-card.error {
+    border-left: 4px solid var(--danger);
+}
+
+.file-thumbnail {
+    width: 60px;
+    height: 60px;
+    border-radius: var(--border-radius);
+    background: var(--bg-tertiary);
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.file-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.file-thumbnail .file-icon {
+    width: 32px;
+    height: 32px;
+    color: var(--text-tertiary);
+}
+
+.file-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.file-name {
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.file-meta {
+    font-size: 0.75rem;
+    color: var(--text-tertiary);
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.file-status {
+    font-size: 0.75rem;
+    font-weight: 500;
+    margin-top: 4px;
+}
+
+.status-success { color: var(--success); }
+.status-error { color: var(--danger); }
+
 /* ===== Responsive Design ===== */
 @media (max-width: 768px) {
     .container {

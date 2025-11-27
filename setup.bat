@@ -17,14 +17,33 @@ echo [INFO] Python detected:
 python --version
 echo.
 
-REM Check if pip is available
-pip --version >nul 2>&1
+REM Create virtual environment if it doesn't exist
+if not exist "venv" (
+    echo [INFO] Creating virtual environment...
+    python -m venv venv
+    if errorlevel 1 (
+        echo [ERROR] Failed to create virtual environment
+        pause
+        exit /b 1
+    )
+) else (
+    echo [INFO] Virtual environment already exists.
+)
+
+REM Activate virtual environment
+echo [INFO] Activating virtual environment...
+call venv\Scripts\activate
 if errorlevel 1 (
-    echo [ERROR] pip is not installed or not in PATH
+    echo [ERROR] Failed to activate virtual environment
     pause
     exit /b 1
 )
 
+REM Upgrade pip
+echo [INFO] Upgrading pip...
+python -m pip install --upgrade pip
+
+REM Install dependencies
 echo [INFO] Installing dependencies...
 echo This may take a few minutes, please wait...
 echo.
@@ -46,6 +65,6 @@ echo ========================================
 echo.
 echo You can now run the application using:
 echo   - Double-click "run.bat"
-echo   - Or run: python app.py
+echo   - Or run: venv\Scripts\python app.py
 echo.
 pause

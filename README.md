@@ -1,6 +1,6 @@
 # Metadata Wipe 🔒
 
-A privacy-focused web application that allows users to safely remove metadata from images while preserving image quality.
+A privacy-focused web application that allows users to safely remove metadata from images and documents while preserving quality.
 
 ![Metadata Wipe](https://img.shields.io/badge/Python-3.13-blue)
 ![Flask](https://img.shields.io/badge/Flask-3.0-green)
@@ -8,53 +8,87 @@ A privacy-focused web application that allows users to safely remove metadata fr
 
 ## 🌟 Features
 
-- **Easy Upload**: Drag-and-drop or click to upload images
-- **Metadata Extraction**: Automatically detects and displays all embedded metadata
-- **Privacy Protection**: Remove sensitive EXIF, GPS, and other metadata
-- **Quality Preservation**: Maintains original image quality during processing
-- **Auto-Cleanup**: Temporary files automatically deleted after 5 minutes
+- **Easy Upload**: Drag-and-drop or click to upload files
+- **Batch Processing**: Upload and clean up to 20 files at once (max 100MB total)
+- **Wide Format Support**: Supports Images (JPEG, PNG, WebP, HEIC, TIFF, BMP, GIF) and Documents (PDF)
+- **Metadata Extraction**: Automatically detects and displays all embedded metadata including EXIF, IPTC, XMP, and PDF properties
+- **Privacy Protection**: Remove sensitive EXIF, GPS, Author, Creator, and other metadata
+- **Quality Preservation**: Maintains original image quality during processing (preserves GIF animations)
+- **PDF Support**: View and clean PDF metadata
+- **File Preview**: Built-in preview for both images and PDFs
+- **Auto-Cleanup**: Temporary files automatically deleted after 2 minutes or upon application closure
 - **Modern UI**: Beautiful, responsive interface with dark theme
-- **Secure**: No logging, no tracking, complete privacy
+- **Secure**: No logging, no tracking, complete privacy. Files are processed locally.
 
 ## 📋 Supported Formats
 
-- JPEG / JPG
-- PNG
-- WebP
+- **Images**:
+  - JPEG / JPG
+  - PNG
+  - WebP
+  - HEIC / HEIF (Converted to JPEG upon cleaning)
+  - TIFF / TIF
+  - BMP
+  - GIF (Animation preserved)
+- **Documents**:
+  - PDF
 
-Maximum file size: **30MB**
+Maximum file size: **30MB** per file (100MB total for batch)
 
 ## 🚀 Quick Start
 
 ### Prerequisites
 
 - Python 3.13 or higher
-- pip (Python package manager)
 
-### Installation
+### Installation & Running
 
-1. **Clone or navigate to the project directory**
+The application comes with easy-to-use scripts for Windows:
 
-2. **Install dependencies**
+1. **Setup**:
+   Double-click `setup.bat` to automatically:
+   - Create a virtual environment
+   - Upgrade pip
+   - Install all required dependencies
+
+2. **Run**:
+   Double-click `run.bat` to:
+   - Start the server
+   - Automatically use the virtual environment
+
+3. **Open your browser**:
+   The application will be available at: `http://localhost:5000`
+
+### Manual Installation
+
+If you prefer to install manually:
+
+1. **Create and activate a virtual environment**:
+   ```bash
+   python -m venv venv
+   .\venv\Scripts\activate
+   ```
+
+2. **Install dependencies**:
    ```bash
    pip install -r requirements.txt
    ```
 
-3. **Run the application**
+3. **Run the application**:
    ```bash
    python app.py
    ```
 
-4. **Open your browser**
-   Navigate to: `http://localhost:5000`
-
 ## 🛠️ Technology Stack
 
 ### Backend
-- **Flask 3.0**: Lightweight web framework
-- **Pillow 10.1**: Image processing
-- **piexif 1.1.3**: EXIF metadata handling
-- **Werkzeug 3.0**: File upload utilities
+- **Flask**: Lightweight web framework
+- **Pillow**: Image processing
+- **piexif**: EXIF metadata handling
+- **ExifRead**: Advanced EXIF/IPTC reading
+- **pypdf**: PDF metadata handling
+- **pillow-heif**: HEIC support
+- **Werkzeug**: File upload utilities
 
 ### Frontend
 - **HTML5**: Semantic markup
@@ -76,6 +110,12 @@ Maximum file size: **30MB**
 - Altitude
 - Location references
 
+### 📄 Document Info (PDF)
+- Title, Subject, Keywords
+- Author, Creator, Producer
+- Creation and Modification Dates
+- Encryption status
+
 ### 📅 Date & Time
 - Date taken (original)
 - Date modified
@@ -89,14 +129,15 @@ Maximum file size: **30MB**
 - Image format
 - Dimensions
 - Color mode
+- XMP Data
 
 ## 🔒 Security Features
 
 - **File Validation**: Magic byte verification
-- **Size Limits**: 30MB maximum
+- **Size Limits**: 30MB per file / 100MB batch limit
 - **Secure Filenames**: UUID-based storage
-- **Auto-Cleanup**: 5-minute file retention
-- **No Logging**: Images never logged or stored permanently
+- **Auto-Cleanup**: 2-minute file retention and cleanup on shutdown
+- **No Logging**: Files never logged or stored permanently
 - **Input Sanitization**: Protection against malicious uploads
 
 ## 📁 Project Structure
@@ -104,7 +145,10 @@ Maximum file size: **30MB**
 ```
 Metadata Wipe/
 ├── app.py                 # Flask backend
+├── metadata_utils.py      # Core metadata processing logic
 ├── requirements.txt       # Python dependencies
+├── setup.bat              # Setup script (venv + install)
+├── run.bat                # Startup script
 ├── templates/
 │   └── index.html        # Main HTML template
 ├── static/
@@ -113,58 +157,16 @@ Metadata Wipe/
 └── temp_uploads/         # Temporary file storage (auto-created)
 ```
 
-## 🎨 Design Philosophy
-
-- **Privacy First**: No data collection or tracking
-- **User-Friendly**: Simple, intuitive interface
-- **Modern Aesthetics**: Dark theme with smooth animations
-- **Responsive**: Works on desktop and mobile
-- **Accessible**: Keyboard navigation and screen reader support
-
 ## 🔧 Configuration
 
 Edit `app.py` to customize:
 
 ```python
 app.config['MAX_CONTENT_LENGTH'] = 30 * 1024 * 1024  # Max file size
-app.config['FILE_CLEANUP_MINUTES'] = 5                # Cleanup interval
-app.config['ALLOWED_EXTENSIONS'] = {'jpg', 'jpeg', 'png', 'webp'}
+app.config['FILE_CLEANUP_MINUTES'] = 2                # Cleanup interval
+app.config['MAX_BATCH_SIZE'] = 20                     # Max files in batch
+app.config['MAX_TOTAL_BATCH_SIZE'] = 100 * 1024 * 1024 # Max batch size
 ```
-
-## 🚀 Deployment
-
-### Local Development
-```bash
-python app.py
-```
-
-### Production (with Gunicorn)
-```bash
-pip install gunicorn
-gunicorn -w 4 -b 0.0.0.0:5000 app:app
-```
-
-### Docker (Future)
-```bash
-# Coming soon
-```
-
-## 🐛 Troubleshooting
-
-### Issue: "Module not found"
-**Solution**: Install dependencies
-```bash
-pip install -r requirements.txt
-```
-
-### Issue: "Port already in use"
-**Solution**: Change port in `app.py`
-```python
-app.run(debug=True, host='0.0.0.0', port=5001)
-```
-
-### Issue: "File too large"
-**Solution**: Adjust `MAX_CONTENT_LENGTH` in `app.py`
 
 ## 🤝 Contributing
 
@@ -179,25 +181,15 @@ This project is licensed under the MIT License.
 - **Pillow**: Python Imaging Library
 - **piexif**: EXIF manipulation
 - **Flask**: Web framework
+- **pypdf**: PDF manipulation
 - **Inter Font**: Google Fonts
 
 ## 📞 Support
 
 If you encounter any issues or have questions, please open an issue on GitHub.
 
-## 🔮 Future Enhancements
-
-- [ ] Selective metadata removal (choose specific fields)
-- [ ] Batch processing (multiple files)
-- [ ] Format conversion
-- [ ] PDF metadata removal
-- [ ] Video file support
-- [ ] Browser extension
-- [ ] API access
-- [ ] Client-side processing (WebAssembly)
-
 ---
 
 **Made with ❤️ for privacy-conscious users**
 
-🔒 Your privacy is our priority. Images are processed locally and never stored.
+🔒 Your privacy is our priority. Files are processed locally and never stored.

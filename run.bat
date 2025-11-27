@@ -4,17 +4,28 @@ echo   Metadata Wipe - Starting Server
 echo ========================================
 echo.
 
-REM Check if Python is installed
-python --version >nul 2>&1
-if errorlevel 1 (
-    echo [ERROR] Python is not installed or not in PATH
-    echo Please run setup.bat first
-    pause
-    exit /b 1
+REM Check if virtual environment exists
+if exist "venv\Scripts\python.exe" (
+    echo [INFO] Using virtual environment...
+    set "PYTHON_CMD=venv\Scripts\python.exe"
+) else (
+    echo [INFO] Virtual environment not found, using system Python...
+    set "PYTHON_CMD=python"
+)
+
+REM Check if Python is installed (if using system python)
+if "%PYTHON_CMD%"=="python" (
+    python --version >nul 2>&1
+    if errorlevel 1 (
+        echo [ERROR] Python is not installed or not in PATH
+        echo Please run setup.bat first
+        pause
+        exit /b 1
+    )
 )
 
 REM Check if dependencies are installed
-python -c "import flask" >nul 2>&1
+"%PYTHON_CMD%" -c "import flask" >nul 2>&1
 if errorlevel 1 (
     echo [ERROR] Dependencies not installed
     echo Please run setup.bat first to install dependencies
@@ -31,7 +42,7 @@ echo ========================================
 echo.
 
 REM Start the Flask application
-python app.py
+"%PYTHON_CMD%" app.py
 
 REM If the server stops
 echo.
